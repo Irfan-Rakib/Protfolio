@@ -156,7 +156,7 @@ const Hero = () => {
                 download="Irfan_Rakib_Resume.pdf"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-[#4ADE80] text-[#0B0D11] font-bold py-3 px-8 rounded-full shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all flex-1 sm:flex-none text-center"
+                className="bg-[#4ADE80] text-[#0B0D11] font-bold py-3 px-2 md:px-4 rounded-2xl shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all flex-1 sm:flex-none text-center"
               >
                 Download CV
               </motion.a>
@@ -165,7 +165,7 @@ const Hero = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-8 py-3 border border-[#4ADE80] text-[#4ADE80] font-bold rounded-full hover:bg-[#4ADE80]/10 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-2 py-3 md:px-4 border border-[#4ADE80] text-[#4ADE80] font-bold rounded-2xl hover:bg-[#4ADE80]/10 transition-all"
                 >
                   Contact Me <FaArrowRight />
                 </motion.button>
