@@ -26,7 +26,7 @@ const Education = () => {
   const education = [
     {
       degree: "Bachelor of Business Adminstration",
-      field: "Business Administration",
+      field: "School of Business",
       school: "Bangladesh Islami University",
       duration: "",
       grade: "",
@@ -38,7 +38,7 @@ const Education = () => {
     },
     {
       degree: "Higher Secondary Certificate",
-      field: "Science",
+      field: "School of Science",
       school: "Govt. Tolaram College",
       duration: "2020 - 2022",
       grade: "GPA: 5.00/5.00",
@@ -57,7 +57,12 @@ const Education = () => {
       date: "2025",
     },
     {
-      name: "Small Business Management ",
+      name: "Cyber Hygiene Training Program",
+      issuer: "The Asia Foundation & SAJIDA Foundation",
+      date: "2025",
+    },
+    {
+      name: "Small Business Management Course",
       issuer: "As-Sunnah Skill Development Institute",
       date: "2024",
     },

@@ -1,193 +1,157 @@
 import React from "react";
-import { FaCode, FaHeart, FaGamepad, FaReact, FaNode } from "react-icons/fa";
-import { SiTailwindcss, SiMongodb } from "react-icons/si";
-import { useInView } from "../../hooks/useInView";
+import { motion } from "framer-motion";
+import { FaCode, FaHeart, FaGamepad } from "react-icons/fa";
 import photo from "../../assets/Img-dev2.jpg";
+import Skills from "../Skills";
 
 const About = () => {
-  const [headerRef, headerInView] = useInView();
-  const [contentRef, contentInView] = useInView();
-  const [imageRef, imageInView] = useInView();
-  const [cardsRef, cardsInView] = useInView();
-  const [hobbiesRef, hobbiesInView] = useInView();
-  const [skillsRef, skillsInView] = useInView();
+  // Animation Variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 },
+    },
+  };
 
-  const skillCategories = [
-    {
-      title: "Frontend",
-      skills: [
-        { name: "React", level: 95, icon: FaReact, color: "text-blue-400" },
-        {
-          name: "Tailwind CSS",
-          level: 90,
-          icon: SiTailwindcss,
-          color: "text-cyan-400",
-        },
-        { name: "JavaScript", level: 90, color: "text-yellow-400" },
-        { name: "HTML/CSS", level: 95, color: "text-orange-400" },
-      ],
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.6, ease: "easeOut" },
     },
-    {
-      title: "Backend",
-      skills: [
-        { name: "Node.js", level: 88, icon: FaNode, color: "text-green-400" },
-        { name: "Express.js", level: 85, color: "text-gray-400" },
-        {
-          name: "MongoDB",
-          level: 87,
-          icon: SiMongodb,
-          color: "text-green-600",
-        },
-        { name: "REST APIs", level: 92, color: "text-purple-400" },
-      ],
-    },
-  ];
+  };
+
   return (
-    <div className="min-h-screen  py-12">
+    <div className="min-h-screen py-16 bg-transparent">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div
-          ref={headerRef}
-          className={`mb-12 ${
-            headerInView ? "animate-slide-in-down" : "opacity-0"
-          }`}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-12"
         >
-          <h1 className="text-4xl font-bold mb-2">About Me</h1>
-          <div className="w-20 h-1 bg-linear-to-r from-blue-500 to-cyan-500 rounded"></div>
-        </div>
+          <h1 className="text-4xl font-bold mb-2 text-white">About Me</h1>
+          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded"></div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div
-            ref={imageRef}
-            className={`flex justify-center ${
-              imageInView ? "animate-zoom-in" : "opacity-0"
-            }`}
-            style={{ animationDelay: imageInView ? "0.2s" : "0s" }}
+          {/* Image Section */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
           >
-            {/* Size increased from w-80 to w-96 and added lg:w-[450px] for desktop */}
-            <div className="w-72 h-72 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px] rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-500/30 transition-all duration-300 hover:shadow-blue-500/20 hover:border-blue-400/60 dark:hover:border-cyan-400/60">
-              <img
-                src={photo}
-                alt="Profile"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              />
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-emerald-400 rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+              <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-300">
+                <img
+                  src={photo}
+                  alt="Profile"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Content */}
-          <div
-            ref={contentRef}
-            className={`${contentInView ? "animate-slide-in-up" : "opacity-0"}`}
-            style={{ animationDelay: contentInView ? "0.3s" : "0s" }}
+          {/* Content Section */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
-            <h2 className="text-3xl font-bold mb-6 animate-slide-in-down">
+            <motion.h2
+              variants={itemVariants}
+              className="text-3xl font-bold mb-6 text-white"
+            >
               Full Stack Developer
-            </h2>
+            </motion.h2>
 
-            <p
-              className="text-lg text-gray-600 dark:text-gray-400 mb-4 animate-slide-in-up"
-              style={{ animationDelay: "0.35s" }}
-            >
-              Hello! I'm a passionate full-stack developer with a love for
-              creating beautiful, functional web applications. My journey in
-              programming started with a curiosity about how things work, and it
-              has evolved into a professional career spanning 3+ years.
-            </p>
+            <motion.div variants={itemVariants} className="space-y-4">
+              <p className="text-lg text-gray-600 dark:text-gray-400">
+                Hello! I'm a passionate full-stack developer with a love for
+                creating beautiful, functional web applications. My journey in
+                programming started with a curiosity about how things work, and
+                it has evolved into a professional career spanning 3+ years.
+              </p>
 
-            <p
-              className="text-lg text-gray-600 dark:text-gray-400 mb-4 animate-slide-in-up"
-              style={{ animationDelay: "0.4s" }}
-            >
-              I specialize in building responsive web applications using modern
-              technologies like React, Node.js, MongoDB, Express.js, Firebase
-              and Tailwind CSS. I enjoy the entire development process, from
-              concept and design to implementation and deployment. What drives
-              me is the opportunity to solve complex problems and deliver value
-              to users.
-            </p>
+              <p className="text-lg text-gray-600 dark:text-gray-400">
+                I specialize in building responsive web applications using
+                modern technologies like React, Node.js, MongoDB, Express.js,
+                Firebase and Tailwind CSS. I enjoy the entire development
+                process, from concept and design to implementation and
+                deployment. What drives me is the opportunity to solve complex
+                problems and deliver value to users.
+              </p>
 
-            <p
-              className="text-lg text-gray-600 dark:text-gray-400 mb-8 animate-slide-in-up"
-              style={{ animationDelay: "0.45s" }}
-            >
-              When I'm not coding, you can find me playing badminton, exploring
-              new technologies, reading tech blogs, or contributing to
-              open-source projects. I believe in continuous learning and staying
-              updated with the latest industry trends.
-            </p>
+              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                When I'm not coding, you can find me playing badminton,
+                exploring new technologies, reading tech blogs, or contributing
+                to open-source projects. I believe in continuous learning and
+                staying updated with the latest industry trends.
+              </p>
+            </motion.div>
 
-            {/* Personality Highlights */}
-            <div
-              ref={cardsRef}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+            {/* Personality Highlights (Cards) */}
+            <motion.div
+              variants={itemVariants}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8"
             >
-              <div
-                className={`p-6 bg-base-200 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer ${
-                  cardsInView ? "animate-scale-in" : "opacity-0"
-                }`}
-                style={{ animationDelay: cardsInView ? "0.4s" : "0s" }}
-              >
-                <FaCode className="text-3xl text-blue-500 mx-auto mb-3" />
-                <h3 className="font-semibold mb-2">Problem Solver</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="p-6 bg-white/2 backdrop-blur-md border border-white/10 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer group">
+                <FaCode className="text-3xl text-blue-500 mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                <h3 className="font-semibold mb-2 text-white">
+                  Problem Solver
+                </h3>
+                <p className="text-sm text-gray-400">
                   Love tackling complex challenges
                 </p>
               </div>
-              <div
-                className={`p-6 bg-base-200 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer ${
-                  cardsInView ? "animate-scale-in" : "opacity-0"
-                }`}
-                style={{ animationDelay: cardsInView ? "0.5s" : "0s" }}
-              >
-                <FaHeart className="text-3xl text-red-500 mx-auto mb-3" />
-                <h3 className="font-semibold mb-2">Detail Oriented</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+
+              <div className="p-6 bg-white/2 backdrop-blur-md border border-white/10 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer group">
+                <FaHeart className="text-3xl text-red-500 mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                <h3 className="font-semibold mb-2 text-white">
+                  Detail Oriented
+                </h3>
+                <p className="text-sm text-gray-400">
                   Passionate about clean code
                 </p>
               </div>
-              <div
-                className={`p-6 bg-base-200 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer ${
-                  cardsInView ? "animate-scale-in" : "opacity-0"
-                }`}
-                style={{ animationDelay: cardsInView ? "0.6s" : "0s" }}
-              >
-                <FaGamepad className="text-3xl text-purple-500 mx-auto mb-3" />
-                <h3 className="font-semibold mb-2">Lifelong Learner</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+
+              <div className="p-6 bg-white/2 backdrop-blur-md border border-white/10 rounded-lg text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2 cursor-pointer group">
+                <FaGamepad className="text-3xl text-purple-500 mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                <h3 className="font-semibold mb-2 text-white">
+                  Lifelong Learner
+                </h3>
+                <p className="text-sm text-gray-400">
                   Always exploring new tech
                 </p>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Skills Section */}
-        <SkillsSection
-          skillCategories={skillCategories}
-          skillsRef={skillsRef}
-          skillsInView={skillsInView}
-        />
+        <Skills />
 
         {/* Hobbies Section */}
-        <div
-          ref={hobbiesRef}
-          className={`mt-16 p-8 bg-base-200 rounded-2xl ${
-            hobbiesInView ? "animate-slide-in-up" : "opacity-0"
-          }`}
-          style={{ animationDelay: hobbiesInView ? "0.4s" : "0s" }}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="mt-16 p-8"
         >
-          <h3
-            className={`text-2xl font-bold mb-6 ${
-              hobbiesInView ? "animate-slide-in-down" : "opacity-0"
-            }`}
-            style={{ animationDelay: hobbiesInView ? "0.5s" : "0s" }}
-          >
+          <h3 className="text-2xl font-bold mb-8 text-white">
             Hobbies & Interests
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Traveling Card */}
-            <div className="p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-emerald-500/50 hover:-translate-y-1 cursor-pointer group">
+            <div className="p-5 bg-white/2 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-500 hover:border-emerald-500/50 hover:-translate-y-2 cursor-pointer group">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
                   <svg
@@ -214,8 +178,9 @@ const About = () => {
                 and gain fresh perspectives on life and problem-solving.
               </p>
             </div>
+
             {/* Technology Card */}
-            <div className="p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-blue-500/50 hover:-translate-y-1 cursor-pointer group">
+            <div className="p-5 bg-white/2 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-500 hover:border-blue-500/50 hover:-translate-y-2 cursor-pointer group">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 bg-blue-500/10 rounded-lg text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
                   <svg
@@ -242,8 +207,9 @@ const About = () => {
                 efficient digital solutions.
               </p>
             </div>
+
             {/* Open Source Card */}
-            <div className="p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300 hover:border-cyan-500/50 hover:-translate-y-1 cursor-pointer group">
+            <div className="p-5 bg-white/2 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-500 hover:border-cyan-500/50 hover:-translate-y-2 cursor-pointer group">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
                   <svg
@@ -270,74 +236,7 @@ const About = () => {
               </p>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const SkillsSection = ({ skillCategories, skillsRef, skillsInView }) => {
-  return (
-    <div ref={skillsRef} className="mt-16 pt-16 border-t border-gray-300">
-      <h2
-        className={`text-3xl font-bold mb-12 text-center ${
-          skillsInView ? "animate-slide-in-down" : "opacity-0"
-        }`}
-      >
-        Professional Skills
-      </h2>
-
-      <div className="space-y-12">
-        {skillCategories.map((category, idx) => (
-          <div key={idx}>
-            <h3
-              className={`text-2xl font-semibold mb-6 text-blue-600 dark:text-blue-400 ${
-                skillsInView ? "animate-slide-in-down" : "opacity-0"
-              }`}
-              style={{ animationDelay: skillsInView ? `${idx * 0.1}s` : "0s" }}
-            >
-              {category.title}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {category.skills.map((skill, sidx) => (
-                <div
-                  key={sidx}
-                  className={`p-4 bg-base-200 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-2 ${
-                    skillsInView ? "animate-scale-in" : "opacity-0"
-                  }`}
-                  style={{
-                    animationDelay: skillsInView
-                      ? `${(idx * 4 + sidx) * 0.08}s`
-                      : "0s",
-                  }}
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    {skill.icon && (
-                      <skill.icon className={`text-2xl ${skill.color}`} />
-                    )}
-                    <div className="flex-1">
-                      <h4 className="font-semibold">{skill.name}</h4>
-                      <div className="text-xs text-blue-500 font-bold">
-                        {skill.level}%
-                      </div>
-                    </div>
-                  </div>
-                  <div className="w-full bg-base-300 rounded-full h-2">
-                    <div
-                      className="bg-linear-to-r from-blue-500 to-cyan-400 h-2 rounded-full transition-all duration-500"
-                      style={{
-                        width: skillsInView ? `${skill.level}%` : "0%",
-                        transitionDelay: skillsInView
-                          ? `${(idx * 4 + sidx) * 0.08}s`
-                          : "0s",
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+        </motion.div>
       </div>
     </div>
   );

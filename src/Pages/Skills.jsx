@@ -86,7 +86,7 @@ const Skills = () => {
         variants={fadeUp}
         className="mb-16"
       >
-        <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
           My <span className="text-[#4ADE80]">Skills</span>
         </h1>
         <div className="w-24 h-1.5 bg-[#4ADE80] rounded-full"></div>

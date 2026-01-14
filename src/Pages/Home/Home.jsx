@@ -42,7 +42,7 @@ const Home = () => {
       <Hero />
 
       {/* --- QUICK STATS --- */}
-      <section className="py-24 border-y border-white/5 bg-white/1">
+      <section className="py-24 ">
         <motion.div
           className="container mx-auto px-4"
           variants={staggerContainer}
@@ -70,6 +70,9 @@ const Home = () => {
           </div>
         </motion.div>
       </section>
+
+      {/* Divider Bar */}
+      <div className="h-px w-full bg-linear-to-r from-transparent via-white/10 to-transparent mb-8" />
 
       {/* --- FEATURED PROJECTS PREVIEW --- */}
       <section className="py-24">
@@ -189,7 +192,7 @@ const Home = () => {
           <motion.div {...fadeUp} className="text-center">
             <Link
               to="/projects"
-              className="group inline-flex items-center gap-4 px-12 py-5 border border-white/10 rounded-full hover:bg-white hover:text-black transition-all duration-500 font-black uppercase tracking-[0.2em] text-xs"
+              className="group inline-flex items-center gap-4 px-12 py-5 border border-white/10 rounded-full  hover:text-[#4ADE80] transition-all duration-500 font-black uppercase tracking-[0.2em] text-xs"
             >
               Explore All Projects
               <FaArrowRight className="group-hover:translate-x-2 transition-transform duration-300" />
@@ -200,7 +203,7 @@ const Home = () => {
 
       {/* --- CALL TO ACTION --- */}
       <section className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4ADE80]/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0  pointer-events-none" />
         <motion.div
           className="container mx-auto px-4 text-center relative z-10"
           initial="initial"

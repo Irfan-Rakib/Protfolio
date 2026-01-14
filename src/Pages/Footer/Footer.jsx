@@ -33,7 +33,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#0B0D11] pt-20 pb-10 border-t border-white/5 relative overflow-hidden">
+    <footer className=" pt-20 pb-10 border-t border-white/5 relative overflow-hidden">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-linear-to-r from-transparent via-[#4ADE80]/20 to-transparent" />
 
       <div className="container mx-auto px-6">
@@ -129,22 +129,42 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <motion.div
-          className="flex flex-col md:flex-row justify-between items-center gap-6"
+          className="flex flex-col md:flex-row justify-between items-center gap-6 "
           variants={fadeUp}
           initial="initial"
           whileInView="whileInView"
         >
-          <p className="text-gray-600 text-xs font-medium text-center md:text-left">
-            © {currentYear} — Crafted with{" "}
-            <FaHeart className="inline text-red-500 mx-1" /> by
-            <span className="text-white ml-1">Irfan Rakib</span>
-          </p>
+          {/* Copyright Section */}
+          <div className="order-2 md:order-1">
+            <p className="text-gray-400 text-xs font-medium text-center md:text-left tracking-wide">
+              © {currentYear} <span className="hidden sm:inline">|</span>
+              <span className="mt-1 block sm:inline sm:mt-0">
+                {" "}
+                Designed & Developed by{" "}
+                <a
+                  href="https://protfolio-web-dev.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:link transition-colors duration-300 font-semibold"
+                >
+                  Irfan<span className="text-[#4ADE80]">Rakib</span>
+                </a>
+              </span>
+            </p>
+          </div>
 
-          <div className="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-gray-600 justify-center md:justify-end">
-            <a href="#" className="hover:text-white transition-colors">
+          {/* Legal Links Section */}
+          <div className="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-gray-500 justify-center md:justify-end order-1 md:order-2">
+            <a
+              href="/privacy"
+              className="hover:text-[#4ADE80] transition-colors duration-300"
+            >
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a
+              href="/terms"
+              className="hover:text-[#4ADE80] transition-colors duration-300"
+            >
               Terms of Service
             </a>
           </div>

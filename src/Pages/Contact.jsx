@@ -111,7 +111,7 @@ const Contact = () => {
                 whileHover={{ y: -5, transition: { duration: 0.4 } }}
                 key={i}
                 href={item.href}
-                className="flex items-center gap-6 p-6 rounded-2xl bg-white/3 border border-white/10 hover:border-[#4ADE80]/40 transition-colors group"
+                className="flex items-center gap-6 p-6 rounded-2xl bg-white/2 backdrop-blur-md border border-white/10 hover:border-[#4ADE80]/40 transition-colors group"
               >
                 <item.icon className="text-3xl text-[#4ADE80]" />
                 <div>
@@ -153,7 +153,7 @@ const Contact = () => {
           <form
             ref={formRef}
             onSubmit={sendEmail}
-            className="p-8 md:p-10 rounded-4xl bg-white/2 border border-white/10 relative overflow-hidden backdrop-blur-sm"
+            className="p-8 md:p-10 rounded-4xl bg-white/2 backdrop-blur-sm border border-white/10 relative overflow-hidden"
           >
             <AnimatePresence>
               {submitted && (
@@ -190,21 +190,21 @@ const Contact = () => {
                 type="text"
                 placeholder="Name"
                 required
-                className="w-full bg-white/5 border-b border-white/10 p-4 focus:outline-none focus:border-[#4ADE80] transition-all duration-700"
+                className="w-full bg-white/2 border-b border-white/10 p-4 focus:outline-none focus:border-[#4ADE80] transition-all duration-700"
               />
               <input
                 name="email"
                 type="email"
                 placeholder="Email"
                 required
-                className="w-full bg-white/5 border-b border-white/10 p-4 focus:outline-none focus:border-[#4ADE80] transition-all duration-700"
+                className="w-full bg-white/2 border-b border-white/10 p-4 focus:outline-none focus:border-[#4ADE80] transition-all duration-700"
               />
             </div>
             <textarea
               name="message"
               placeholder="Message"
               required
-              className="w-full bg-white/5 border-b border-white/10 p-4 min-h-37.5 focus:outline-none focus:border-[#4ADE80] transition-all duration-700 mb-8 resize-none"
+              className="w-full bg-white/2 border-b border-white/10 p-4 min-h-37.5 focus:outline-none focus:border-[#4ADE80] transition-all duration-700 mb-8 resize-none"
             />
 
             <motion.button
