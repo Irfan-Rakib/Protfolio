@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import RestAPI from "../../src/assets/Rest- API icon.png";
 import {
   FaReact,
   FaNode,
@@ -10,6 +11,7 @@ import {
   FaJs,
 } from "react-icons/fa";
 import { SiTailwindcss, SiMongodb, SiExpress } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 // Slow & Smooth Variants
 const fadeUp = {
@@ -62,7 +64,12 @@ const Skills = () => {
           icon: SiMongodb,
           color: "text-green-600",
         },
-        { name: "REST APIs", level: 92, icon: null, color: "text-purple-400" },
+        {
+          name: "REST APIs",
+          level: 92,
+          icon: RestAPI, // FIX: Passed directly as a variable/string
+          color: "text-purple-400",
+        },
       ],
     },
     {
@@ -71,7 +78,7 @@ const Skills = () => {
         { name: "Git", level: 88, icon: FaGitAlt, color: "text-red-500" },
         { name: "Docker", level: 75, icon: FaDocker, color: "text-blue-500" },
         { name: "Figma", level: 80, icon: FaFigma, color: "text-purple-400" },
-        { name: "VS Code", level: 95, icon: null, color: "text-blue-500" },
+        { name: "VS Code", level: 95, icon: VscVscode, color: "text-blue-500" },
       ],
     },
   ];
@@ -128,9 +135,18 @@ const SkillCategory = ({ category }) => (
           className="p-8 bg-white/2 border border-white/5 rounded-3xl backdrop-blur-sm"
         >
           <div className="flex items-center gap-4 mb-6">
-            <div className="p-3 bg-white/5 rounded-2xl">
+            <div className="p-3 bg-white/5 rounded-2xl flex items-center justify-center min-w-[56px] min-h-[56px]">
               {skill.icon ? (
-                <skill.icon className={`text-3xl ${skill.color}`} />
+                // FIX: Check if the icon is a component (function) or a path (string)
+                typeof skill.icon === "string" ? (
+                  <img
+                    src={skill.icon}
+                    alt={skill.name}
+                    className="w-8 h-8 object-contain"
+                  />
+                ) : (
+                  <skill.icon className={`text-3xl ${skill.color}`} />
+                )
               ) : (
                 <div className="w-8 h-8 rounded-full bg-gray-500/20" />
               )}
