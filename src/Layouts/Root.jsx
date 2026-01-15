@@ -5,18 +5,38 @@ import { Outlet } from "react-router";
 import NavBar from "../Pages/NavBar/NavBar";
 
 import Footer from "../Pages/Footer/Footer";
+import ScrollToTop from "../Components/ScrollToTop";
 
 const Root = () => {
   return (
     <div className="min-h-screen relative bg-[#0B0D11] text-white selection:bg-[#4ADE80] selection:text-black">
+      <ScrollToTop />
       {/* PROFESSIONAL BACKGROUND LAYER */}
 
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         {/* 1. Subtle Radial Gradient Glows */}
 
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#4ADE80]/5 blur-[120px]" />
+        <div
+          className="
+    absolute top-[-10%] left-[-10%]
+    w-[50%] h-[50%]
+    rounded-full
+    bg-[#4ADE80]/5
+    blur-[80px]
+    md:blur-[120px]
+  "
+        />
 
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/5 blur-[120px]" />
+        <div
+          className="
+    absolute bottom-[-10%] right-[-10%]
+    w-[40%] h-[40%]
+    rounded-full
+    bg-blue-500/5
+    blur-[60px]
+    md:blur-[120px]
+  "
+        />
 
         {/* 2. Modern Grid Pattern */}
 

@@ -33,7 +33,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className=" pt-20 pb-10 border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-white/2 pt-20 pb-10 border-t border-white/5 relative overflow-hidden">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-linear-to-r from-transparent via-[#4ADE80]/20 to-transparent" />
 
       <div className="container mx-auto px-6">
