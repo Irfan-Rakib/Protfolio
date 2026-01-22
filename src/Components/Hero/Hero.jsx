@@ -3,7 +3,7 @@ import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
 import { Facebook, Github, Linkedin } from "lucide-react";
 import photo from "../../assets/pho.png";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaFileDownload } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -158,7 +158,9 @@ const Hero = () => {
                 whileTap={{ scale: 0.95 }}
                 className="bg-[#4ADE80] text-[#0B0D11] font-bold py-3 px-2 md:px-4 rounded-2xl shadow-[0_0_20px_rgba(74,222,128,0.3)] transition-all flex-1 sm:flex-none text-center"
               >
-                Download CV
+                <span className="flex justify-center items-center gap-2">
+                  <FaFileDownload /> Resume
+                </span>
               </motion.a>
 
               <Link to="/contact" className="flex-1 sm:flex-none">
